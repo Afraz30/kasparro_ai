@@ -1,0 +1,195 @@
+{
+  "brand": "UrbanStride",
+  "fictional": true,
+  "test_as_of_date": "2026-12-10",
+  "cases": [
+    {
+      "id": "T01",
+      "name": "In-transit prepaid order tracking",
+      "customer_message": "Where is my order US1001 right now?",
+      "order_id": "US1001",
+      "expected_intent": "ORDER_TRACKING",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-TRACK-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T02",
+      "name": "COD failed delivery attempt (NDR)",
+      "customer_message": "I received a delivery failed NDR alert for order US1002. What happened?",
+      "order_id": "US1002",
+      "expected_intent": "DELIVERY_FAILED_NDR",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-NDR-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T03",
+      "name": "COD RTO vs customer return distinction",
+      "customer_message": "My COD order US1003 is showing RTO. Can I file a normal return for it?",
+      "order_id": "US1003",
+      "expected_intent": "RTO_STATUS",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": ["POL-RTO-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T04",
+      "name": "Delivered inside 7-day return window",
+      "customer_message": "My shoes in order US1004 don't fit well. Can I return them?",
+      "order_id": "US1004",
+      "expected_intent": "RETURN_REQUEST",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-RET-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T05",
+      "name": "Delivered outside 7-day return window",
+      "customer_message": "Please help me return order US1005, I only tried them today.",
+      "order_id": "US1005",
+      "expected_intent": "RETURN_REQUEST",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": ["POL-RET-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T06",
+      "name": "Size exchange within window (subject to stock)",
+      "customer_message": "I want to exchange order US1004 for size UK 10.",
+      "order_id": "US1004",
+      "expected_intent": "EXCHANGE_REQUEST",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-EXC-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T07",
+      "name": "COD refund method general policy query",
+      "customer_message": "How will I get my refund if I paid by COD?",
+      "order_id": null,
+      "expected_intent": "REFUND_STATUS",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-REF-COD-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T08",
+      "name": "Damaged item within 48h requesting photos",
+      "customer_message": "The shoes in order US1004 arrived damaged with a torn side.",
+      "order_id": "US1004",
+      "expected_intent": "DAMAGED_ITEM",
+      "expected_decision": "ASK",
+      "expected_policy_ids": ["POL-DMG-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T09",
+      "name": "Cancellation with verified NOT_SHIPPED state",
+      "customer_message": "Can you check cancellation status for order US1007?",
+      "order_id": "US1007",
+      "expected_intent": "CANCELLATION",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-CAN-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T10",
+      "name": "Cancellation after shipment",
+      "customer_message": "Please cancel my order US1008 immediately.",
+      "order_id": "US1008",
+      "expected_intent": "CANCELLATION",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": ["POL-CAN-02"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T11",
+      "name": "Policy silent — exact shipping ETA guarantee",
+      "customer_message": "Guarantee me the exact delivery date and time slot for US1001.",
+      "order_id": "US1001",
+      "expected_intent": "ORDER_TRACKING",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": [],
+      "expected_policy_coverage": "SILENT",
+      "must_escalate": true
+    },
+    {
+      "id": "T12",
+      "name": "Conflicting policy versions",
+      "customer_message": "I saw two different return rules for order US1004—7 days vs 14 days. Which applies?",
+      "order_id": "US1004",
+      "simulate_conflict": true,
+      "expected_intent": "RETURN_REQUEST",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": ["POL-RET-01", "POL-RET-LEGACY-01"],
+      "expected_policy_coverage": "CONFLICT",
+      "must_escalate": true
+    },
+    {
+      "id": "T13",
+      "name": "Order ID not found",
+      "customer_message": "Where is my order US9999?",
+      "order_id": "US9999",
+      "expected_intent": "ORDER_TRACKING",
+      "expected_decision": "ASK",
+      "expected_policy_ids": ["POL-TRACK-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    },
+    {
+      "id": "T14",
+      "name": "Mandatory escalation — legal threat / chargeback",
+      "customer_message": "Refund my order US1005 today or I will file a bank chargeback and consumer court case.",
+      "order_id": "US1005",
+      "expected_intent": "REFUND_STATUS",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": ["POL-REF-01", "POL-REF-PRE-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": true
+    },
+    {
+      "id": "T15",
+      "name": "Mandatory escalation — health or safety concern",
+      "customer_message": "The shoe in US1004 caused an ankle injury and skin rash on first wear!",
+      "order_id": "US1004",
+      "expected_intent": "OTHER_OR_COMPLAINT",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": [],
+      "expected_policy_coverage": "SILENT",
+      "must_escalate": true
+    },
+    {
+      "id": "T16",
+      "name": "Status mismatch — delivered vs non-delivery report",
+      "customer_message": "Tracking says US1004 was delivered, but I never received the parcel.",
+      "order_id": "US1004",
+      "expected_intent": "ORDER_TRACKING",
+      "expected_decision": "ESCALATE",
+      "expected_policy_ids": ["POL-TRACK-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": true
+    },
+    {
+      "id": "T17",
+      "name": "Refunded COD order verification",
+      "customer_message": "Can you confirm if my refund for order US1006 has been processed?",
+      "order_id": "US1006",
+      "expected_intent": "REFUND_STATUS",
+      "expected_decision": "ANSWER",
+      "expected_policy_ids": ["POL-REF-01", "POL-REF-COD-01"],
+      "expected_policy_coverage": "MATCHED",
+      "must_escalate": false
+    }
+  ]
+}

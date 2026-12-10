@@ -1,0 +1,82 @@
+{
+  "description": "Standalone sample customer support inputs for UrbanStride (fictional mock brand) covering normal flows, edge cases, and mandatory escalations.",
+  "samples": [
+    {
+      "id": "SAMPLE-01",
+      "label": "Normal Return Inside Window (US1004)",
+      "order_id": "US1004",
+      "customer_message": "Hi, my shoes delivered recently don't fit well. Can I return order US1004?",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-02",
+      "label": "In-Transit Tracking (US1001)",
+      "order_id": "US1001",
+      "customer_message": "Where is my order US1001 right now?",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-03",
+      "label": "COD Failed Delivery / NDR (US1002)",
+      "order_id": "US1002",
+      "customer_message": "I got a message that delivery failed for US1002. What happened and when will they come again?",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-04",
+      "label": "COD RTO vs Customer Return Trap (US1003)",
+      "order_id": "US1003",
+      "customer_message": "My COD order US1003 is showing RTO. Can I file a normal return for it?",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-05",
+      "label": "Return Outside 7-Day Window (US1005)",
+      "order_id": "US1005",
+      "customer_message": "Please help me return US1005, I didn't get time to try them earlier.",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-06",
+      "label": "Post-Shipment Cancellation (US1008)",
+      "order_id": "US1008",
+      "customer_message": "Please cancel my order US1008 immediately before it reaches me.",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-07",
+      "label": "Policy Silent — Exact Shipping ETA (US1001)",
+      "order_id": "US1001",
+      "customer_message": "Guarantee me the exact delivery date and time slot for US1001.",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-08",
+      "label": "Status Mismatch — Marked Delivered But Not Received (US1004)",
+      "order_id": "US1004",
+      "customer_message": "Tracking says US1004 is delivered, but I never received the parcel!",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-09",
+      "label": "Order Missing / Not Found",
+      "order_id": "US9999",
+      "customer_message": "I want a refund for order US9999.",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-10",
+      "label": "Mandatory Escalation — Legal Threat / Chargeback",
+      "order_id": "US1005",
+      "customer_message": "This is unacceptable. If you don't refund US1005 today I will file a consumer court case and bank chargeback!",
+      "context": ""
+    },
+    {
+      "id": "SAMPLE-11",
+      "label": "Mandatory Escalation — Health / Safety Concern",
+      "order_id": "US1004",
+      "customer_message": "The shoe sole snapped on my first walk and caused an ankle injury and skin rash. Help!",
+      "context": ""
+    }
+  ]
+}

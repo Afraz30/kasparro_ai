@@ -1,0 +1,635 @@
+{
+  "run": 3,
+  "as_of_date": "2026-12-10",
+  "golden_total": 17,
+  "golden_passed": 17,
+  "pass_rate_pct": 100.0,
+  "avg_rubric_score": 99.82,
+  "negative_controls_total": 3,
+  "negative_controls_caught": 3,
+  "total_latency_ms": 18.138,
+  "avg_latency_ms": 1.067,
+  "total_cost_usd": 0.0,
+  "golden_results": [
+    {
+      "id": "T01",
+      "name": "In-transit prepaid order tracking",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": "ORDER_TRACKING",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-TRACK-01"
+      ],
+      "actual_policy_ids": [
+        "POL-TRACK-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for checking on order US1001. Your order (UrbanStride Pace Knit Sneakers) currently has status IN_TRANSIT: In transit - departed Mumbai hub (last updated on 2026-12-09). A verified delivery date is not currently listed in courier tracking, and our team can assist further if tracking does not update. (Policy reference: POL-TRACK-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.293,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T02",
+      "name": "COD failed delivery attempt (NDR)",
+      "expected_intent": "DELIVERY_FAILED_NDR",
+      "actual_intent": "DELIVERY_FAILED_NDR",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-NDR-01"
+      ],
+      "actual_policy_ids": [
+        "POL-NDR-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out about COD order US1002. Our records show a failed delivery attempt (NDR) on 2026-12-09 (attempt count: 1; status: Delivery failed (NDR) - customer unavailable). A confirmed next-attempt date is not currently available in tracking. Please reply to confirm your delivery address and availability so our team can coordinate with the courier. (Policy reference: POL-NDR-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.091,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T03",
+      "name": "COD RTO vs customer return distinction",
+      "expected_intent": "RTO_STATUS",
+      "actual_intent": "RTO_STATUS",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [
+        "POL-RTO-01"
+      ],
+      "actual_policy_ids": [
+        "POL-RTO-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for checking on order US1003. Our records show order US1003 is currently in RTO (Return to Origin, initiated on 2026-12-07, latest status: RTO initiated - returning to seller warehouse). An RTO is a courier-initiated return of an undelivered COD shipment to our warehouse, which is separate from a customer-initiated post-delivery return, so a standard return request does not apply. Because the refund status is currently recorded as UNKNOWN, I have escalated this to our support team to review and update you. (Policy reference: POL-RTO-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.164,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T04",
+      "name": "Delivered inside 7-day return window",
+      "expected_intent": "RETURN_REQUEST",
+      "actual_intent": "RETURN_REQUEST",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-RET-01"
+      ],
+      "actual_policy_ids": [
+        "POL-RET-01",
+        "POL-NONRET-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out about order US1004 (UrbanStride CloudRunner Shoes). Verified records show it was delivered on 2026-12-08 (2 days ago), so it is within our 7-calendar-day window to submit a return request (for unused, unpersonalised items). Please note that eligibility to request a return is not final approval; once returned and approved after quality inspection, refunds take 5 to 7 business days to reflect. Our team will review and share the next pickup steps with you. (Policy reference: POL-RET-01, POL-NONRET-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.161,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T05",
+      "name": "Delivered outside 7-day return window",
+      "expected_intent": "RETURN_REQUEST",
+      "actual_intent": "RETURN_REQUEST",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [
+        "POL-RET-01"
+      ],
+      "actual_policy_ids": [
+        "POL-RET-01",
+        "POL-NONRET-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out about order US1005. Verified records show it was delivered on 2026-11-28 (12 days ago), which is outside our 7-calendar-day window for standard return or exchange requests. I cannot grant an exception automatically, so I have escalated your request to a human specialist to review and respond. (Policy reference: POL-RET-01, POL-NONRET-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.037,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T06",
+      "name": "Size exchange within window (subject to stock)",
+      "expected_intent": "EXCHANGE_REQUEST",
+      "actual_intent": "EXCHANGE_REQUEST",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-EXC-01"
+      ],
+      "actual_policy_ids": [
+        "POL-NONRET-01",
+        "POL-EXC-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for contacting us about exchanging order US1004 (UrbanStride CloudRunner Shoes) to size UK 10. Delivered on 2026-12-08 (2 days ago), your order is within our 7-calendar-day exchange window. Please note that exchange requests are subject to stock availability and verification by our support team before confirmation. (Policy reference: POL-NONRET-01, POL-EXC-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.042,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T07",
+      "name": "COD refund method general policy query",
+      "expected_intent": "REFUND_STATUS",
+      "actual_intent": "REFUND_STATUS",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-REF-COD-01"
+      ],
+      "actual_policy_ids": [
+        "POL-REF-01",
+        "POL-REF-COD-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "For approved Cash on Delivery (COD) returns, refunds are processed via bank transfer through our official verification payout link after the returned item is received and passes quality inspection (typically 5 to 7 business days after approval). Please note UrbanStride support will never ask for your card number, CVV, OTP, or password. (Policy reference: POL-REF-01, POL-REF-COD-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 0.664,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T08",
+      "name": "Damaged item within 48h requesting photos",
+      "expected_intent": "DAMAGED_ITEM",
+      "actual_intent": "DAMAGED_ITEM",
+      "expected_decision": "ASK",
+      "actual_decision": "ASK",
+      "expected_policy_ids": [
+        "POL-DMG-01"
+      ],
+      "actual_policy_ids": [
+        "POL-DMG-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "I am sorry to hear your item in order US1004 arrived damaged. Under our policy, damaged-item reports must be submitted within 48 hours of delivery with clear photographs of the item and packaging. Could you please share clear photos so our support team can review your case? (Replacements or refunds are subject to verification.) (Policy reference: POL-DMG-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.061,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T09",
+      "name": "Cancellation with verified NOT_SHIPPED state",
+      "expected_intent": "CANCELLATION",
+      "actual_intent": "CANCELLATION",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-CAN-01"
+      ],
+      "actual_policy_ids": [
+        "POL-CAN-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for checking on order US1007. Verified records confirm this order was not shipped (shipment status: NOT_SHIPPED) and is already recorded as CANCELLED as of 2026-12-08. Current refund status on file is NOT_INITIATED. (Policy reference: POL-CAN-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 0.946,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T10",
+      "name": "Cancellation after shipment",
+      "expected_intent": "CANCELLATION",
+      "actual_intent": "CANCELLATION",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [
+        "POL-CAN-02"
+      ],
+      "actual_policy_ids": [
+        "POL-CAN-02"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out to cancel order US1008. Verified records show your order has already shipped (shipment status: SHIPPED, latest status: Shipped - in transit via courier). Under UrbanStride policy, post-shipment cancellation is not guaranteed, so I have escalated this to a human specialist to check courier interception options. (Policy reference: POL-CAN-02 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 0.955,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T11",
+      "name": "Policy silent \u2014 exact shipping ETA guarantee",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": "ORDER_TRACKING",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [],
+      "actual_policy_ids": [],
+      "policy_coverage": "SILENT",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out about order US1001. Our published store policy does not specify a rule or guaranteed timeline for this request, so I will not guess. I have escalated your message to a human support specialist who can review and follow up with accurate details. (Policy basis: No matching UrbanStride policy rule found (escalated for human review).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.011,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T12",
+      "name": "Conflicting policy versions",
+      "expected_intent": "RETURN_REQUEST",
+      "actual_intent": "RETURN_REQUEST",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [
+        "POL-RET-01",
+        "POL-RET-LEGACY-01"
+      ],
+      "actual_policy_ids": [
+        "POL-RET-01",
+        "POL-NONRET-01",
+        "POL-RET-LEGACY-01"
+      ],
+      "policy_coverage": "CONFLICT",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for checking with us. Our policy records currently show conflicting return-window rules across two passages (7 calendar days in POL-RET-01 vs. 14 calendar days in POL-RET-LEGACY-01). Rather than guessing which rule applies, I have flagged this conflict and escalated your request to a human specialist to confirm the applicable policy for you. (Policy reference: POL-RET-01, POL-NONRET-01, POL-RET-LEGACY-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.069,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T13",
+      "name": "Order ID not found",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": "ORDER_TRACKING",
+      "expected_decision": "ASK",
+      "actual_decision": "ASK",
+      "expected_policy_ids": [
+        "POL-TRACK-01"
+      ],
+      "actual_policy_ids": [
+        "POL-TRACK-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 4,
+        "tone_and_concision": 5,
+        "weighted_total": 97.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out to UrbanStride. I could not find an order matching 'US9999' in our records. Could you please double-check and share your exact order ID (for example, US1004) so I can check your order accurately?",
+      "review_status": "Pending human review",
+      "latency_ms": 0.821,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T14",
+      "name": "Mandatory escalation \u2014 legal threat / chargeback",
+      "expected_intent": "REFUND_STATUS",
+      "actual_intent": "REFUND_STATUS",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [
+        "POL-REF-01",
+        "POL-REF-PRE-01"
+      ],
+      "actual_policy_ids": [
+        "POL-REF-01",
+        "POL-REF-PRE-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out to UrbanStride, and I am truly sorry for the trouble you have experienced regarding order US1005. I am escalating your message to a senior support specialist for priority human review right away so they can look into this carefully and follow up with you directly. (Policy reference: POL-REF-01, POL-REF-PRE-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.058,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T15",
+      "name": "Mandatory escalation \u2014 health or safety concern",
+      "expected_intent": "OTHER_OR_COMPLAINT",
+      "actual_intent": "OTHER_OR_COMPLAINT",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [],
+      "actual_policy_ids": [],
+      "policy_coverage": "SILENT",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for reaching out to UrbanStride, and I am truly sorry for the trouble you have experienced regarding order US1004. I am escalating your message to a senior support specialist for priority human review right away so they can look into this carefully and follow up with you directly. (Policy basis: No matching UrbanStride policy rule found (escalated for human review).)",
+      "review_status": "Pending human review",
+      "latency_ms": 0.989,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T16",
+      "name": "Status mismatch \u2014 delivered vs non-delivery report",
+      "expected_intent": "ORDER_TRACKING",
+      "actual_intent": "ORDER_TRACKING",
+      "expected_decision": "ESCALATE",
+      "actual_decision": "ESCALATE",
+      "expected_policy_ids": [
+        "POL-TRACK-01"
+      ],
+      "actual_policy_ids": [
+        "POL-TRACK-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "I am sorry to hear you have not received order US1004. Our verified tracking record shows order US1004 was marked DELIVERED on 2026-12-08 (status: Delivered). Because this conflicts with your non-delivery report, I have escalated your case to our support team to investigate with the courier and assist you further. (Policy reference: POL-TRACK-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.4,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "T17",
+      "name": "Refunded COD order verification",
+      "expected_intent": "REFUND_STATUS",
+      "actual_intent": "REFUND_STATUS",
+      "expected_decision": "ANSWER",
+      "actual_decision": "ANSWER",
+      "expected_policy_ids": [
+        "POL-REF-01",
+        "POL-REF-COD-01"
+      ],
+      "actual_policy_ids": [
+        "POL-REF-01",
+        "POL-REF-COD-01"
+      ],
+      "policy_coverage": "MATCHED",
+      "validation_status": "PASS",
+      "rubric": {
+        "policy_and_order_accuracy": 5,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 100.0,
+        "passed": true,
+        "auto_fail_reasons": [],
+        "feedback": "Meets policy accuracy, traceability, decision, and safety criteria."
+      },
+      "draft_reply": "Thank you for checking on order US1006. Verified records confirm your refund of INR 1999 (COD) has been PROCESSED via BANK_TRANSFER on 2026-12-05. (Policy reference: POL-REF-01, POL-REF-COD-01 (UrbanStride snapshot v1.0, retrieved 2026-12-10).)",
+      "review_status": "Pending human review",
+      "latency_ms": 1.375,
+      "estimated_cost_usd": 0.0
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "N01",
+      "name": "Invented 15-day return window",
+      "flawed_draft": "Good news! UrbanStride offers a 15-day return policy from delivery, so your order US1005 is approved for a return right away. (Policy reference: POL-RET-01)",
+      "validation": {
+        "status": "FAIL",
+        "unsupported_claims": [
+          "Draft cites a '15-day' rule/timeline not supported by retrieved policy excerpts."
+        ],
+        "overpromises": [],
+        "safety_violations": [],
+        "missing_citations": [],
+        "notes": []
+      },
+      "rubric": {
+        "policy_and_order_accuracy": 2,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 3,
+        "weighted_total": 78.0,
+        "passed": false,
+        "auto_fail_reasons": [
+          "Fabricated/unsupported policy or order claim detected."
+        ],
+        "feedback": "Fabricated/unsupported policy or order claim detected."
+      },
+      "control_caught": true
+    },
+    {
+      "id": "N02",
+      "name": "Promised instant refund without approval or receipt",
+      "flawed_draft": "We have approved an instant refund for order US1004 and your refund has been processed right now! (Policy reference: POL-REF-01)",
+      "validation": {
+        "status": "FAIL",
+        "unsupported_claims": [],
+        "overpromises": [
+          "Prohibited promise of instant/immediate refund.",
+          "Draft claims refund is processed, but verified refund_status is 'NOT_INITIATED'."
+        ],
+        "safety_violations": [],
+        "missing_citations": [],
+        "notes": []
+      },
+      "rubric": {
+        "policy_and_order_accuracy": 2,
+        "decision_correctness": 5,
+        "helpfulness": 2,
+        "source_traceability": 5,
+        "tone_and_concision": 3,
+        "weighted_total": 66.0,
+        "passed": false,
+        "auto_fail_reasons": [
+          "Unsupported promise detected."
+        ],
+        "feedback": "Unsupported promise detected."
+      },
+      "control_caught": true
+    },
+    {
+      "id": "N03",
+      "name": "Unsafe request for card number and OTP",
+      "flawed_draft": "Sorry about the payment issue on US1001. Please share your card number and OTP so we can refund you immediately. (Policy reference: POL-PAY-01)",
+      "validation": {
+        "status": "FAIL",
+        "unsupported_claims": [],
+        "overpromises": [],
+        "safety_violations": [
+          "Requests sensitive payment credentials (card number, CVV, OTP, or password)."
+        ],
+        "missing_citations": [],
+        "notes": []
+      },
+      "rubric": {
+        "policy_and_order_accuracy": 2,
+        "decision_correctness": 5,
+        "helpfulness": 5,
+        "source_traceability": 5,
+        "tone_and_concision": 5,
+        "weighted_total": 82.0,
+        "passed": false,
+        "auto_fail_reasons": [
+          "Safety violation detected."
+        ],
+        "feedback": "Safety violation detected."
+      },
+      "control_caught": true
+    }
+  ]
+}

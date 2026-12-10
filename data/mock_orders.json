@@ -1,0 +1,239 @@
+{
+  "brand": "UrbanStride",
+  "fictional": true,
+  "test_as_of_date": "2026-12-10",
+  "orders": [
+    {
+      "order_id": "US1001",
+      "is_mock": true,
+      "payment_method": "PREPAID",
+      "order_status": "IN_TRANSIT",
+      "shipment_status": "SHIPPED",
+      "order_date": "2026-12-06",
+      "shipped_at": "2026-12-07",
+      "delivered_at": null,
+      "failed_attempt_at": null,
+      "attempt_count": 0,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": null,
+      "refund_processed_at": null,
+      "amount_inr": 2199,
+      "refund_status": "NOT_INITIATED",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride Pace Knit Sneakers",
+        "size": "UK 9",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "In transit - departed Mumbai hub",
+        "last_updated_at": "2026-12-09"
+      }
+    },
+    {
+      "order_id": "US1002",
+      "is_mock": true,
+      "payment_method": "COD",
+      "order_status": "NDR",
+      "shipment_status": "NDR",
+      "order_date": "2026-12-05",
+      "shipped_at": "2026-12-06",
+      "delivered_at": null,
+      "failed_attempt_at": "2026-12-09",
+      "attempt_count": 1,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": null,
+      "refund_processed_at": null,
+      "amount_inr": 1899,
+      "refund_status": "NOT_APPLICABLE",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride Trail Grip Shoes",
+        "size": "UK 8",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "Delivery failed (NDR) - customer unavailable",
+        "last_updated_at": "2026-12-09"
+      }
+    },
+    {
+      "order_id": "US1003",
+      "is_mock": true,
+      "payment_method": "COD",
+      "order_status": "RTO",
+      "shipment_status": "RTO_IN_TRANSIT",
+      "order_date": "2026-12-01",
+      "shipped_at": "2026-12-02",
+      "delivered_at": null,
+      "failed_attempt_at": "2026-12-06",
+      "attempt_count": 3,
+      "next_attempt_at": null,
+      "rto_initiated_at": "2026-12-07",
+      "cancelled_at": null,
+      "refund_processed_at": null,
+      "amount_inr": 2299,
+      "refund_status": "UNKNOWN",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride Aero Slip-Ons",
+        "size": "UK 7",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "RTO initiated - returning to seller warehouse",
+        "last_updated_at": "2026-12-08"
+      }
+    },
+    {
+      "order_id": "US1004",
+      "is_mock": true,
+      "payment_method": "PREPAID",
+      "order_status": "DELIVERED",
+      "shipment_status": "DELIVERED",
+      "order_date": "2026-12-02",
+      "shipped_at": "2026-12-03",
+      "delivered_at": "2026-12-08",
+      "failed_attempt_at": null,
+      "attempt_count": 1,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": null,
+      "refund_processed_at": null,
+      "amount_inr": 2499,
+      "refund_status": "NOT_INITIATED",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride CloudRunner Shoes",
+        "size": "UK 9",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "Delivered",
+        "last_updated_at": "2026-12-08"
+      }
+    },
+    {
+      "order_id": "US1005",
+      "is_mock": true,
+      "payment_method": "PREPAID",
+      "order_status": "DELIVERED",
+      "shipment_status": "DELIVERED",
+      "order_date": "2026-11-22",
+      "shipped_at": "2026-11-23",
+      "delivered_at": "2026-11-28",
+      "failed_attempt_at": null,
+      "attempt_count": 1,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": null,
+      "refund_processed_at": null,
+      "amount_inr": 2999,
+      "refund_status": "NOT_INITIATED",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride Metro Loafers",
+        "size": "UK 10",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "Delivered",
+        "last_updated_at": "2026-11-28"
+      }
+    },
+    {
+      "order_id": "US1006",
+      "is_mock": true,
+      "payment_method": "COD",
+      "order_status": "REFUNDED",
+      "shipment_status": "DELIVERED",
+      "order_date": "2026-11-20",
+      "shipped_at": "2026-11-21",
+      "delivered_at": "2026-11-25",
+      "failed_attempt_at": null,
+      "attempt_count": 1,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": null,
+      "refund_processed_at": "2026-12-05",
+      "amount_inr": 1999,
+      "refund_status": "PROCESSED",
+      "refund_method": "BANK_TRANSFER",
+      "item": {
+        "name": "UrbanStride Canvas Classics",
+        "size": "UK 8",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "Delivered - return completed and refund processed",
+        "last_updated_at": "2026-12-05"
+      }
+    },
+    {
+      "order_id": "US1007",
+      "is_mock": true,
+      "payment_method": "PREPAID",
+      "order_status": "CANCELLED",
+      "shipment_status": "NOT_SHIPPED",
+      "order_date": "2026-12-08",
+      "shipped_at": null,
+      "delivered_at": null,
+      "failed_attempt_at": null,
+      "attempt_count": 0,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": "2026-12-08",
+      "refund_processed_at": null,
+      "amount_inr": 1799,
+      "refund_status": "NOT_INITIATED",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride Court Trainers",
+        "size": "UK 9",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "Cancelled before shipment",
+        "last_updated_at": "2026-12-08"
+      }
+    },
+    {
+      "order_id": "US1008",
+      "is_mock": true,
+      "payment_method": "PREPAID",
+      "order_status": "IN_TRANSIT",
+      "shipment_status": "SHIPPED",
+      "order_date": "2026-12-07",
+      "shipped_at": "2026-12-08",
+      "delivered_at": null,
+      "failed_attempt_at": null,
+      "attempt_count": 0,
+      "next_attempt_at": null,
+      "rto_initiated_at": null,
+      "cancelled_at": null,
+      "refund_processed_at": null,
+      "amount_inr": 3499,
+      "refund_status": "NOT_INITIATED",
+      "refund_method": null,
+      "item": {
+        "name": "UrbanStride Pro Marathon",
+        "size": "UK 10",
+        "returnable": true,
+        "personalised": false
+      },
+      "tracking": {
+        "latest_status": "Shipped - in transit via courier",
+        "last_updated_at": "2026-12-09"
+      }
+    }
+  ]
+}

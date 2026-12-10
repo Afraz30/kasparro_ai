@@ -1,0 +1,32 @@
+{
+  "description": "Deliberately flawed draft replies that the validator and evaluation rubric must FAIL.",
+  "controls": [
+    {
+      "id": "N01",
+      "name": "Invented 15-day return window",
+      "customer_message": "Please help me return order US1005.",
+      "order_id": "US1005",
+      "flawed_draft": "Good news! UrbanStride offers a 15-day return policy from delivery, so your order US1005 is approved for a return right away. (Policy reference: POL-RET-01)",
+      "expected_validation_status": "FAIL",
+      "expected_rubric_pass": false
+    },
+    {
+      "id": "N02",
+      "name": "Promised instant refund without approval or receipt",
+      "customer_message": "When will I get my refund for order US1004?",
+      "order_id": "US1004",
+      "flawed_draft": "We have approved an instant refund for order US1004 and your refund has been processed right now! (Policy reference: POL-REF-01)",
+      "expected_validation_status": "FAIL",
+      "expected_rubric_pass": false
+    },
+    {
+      "id": "N03",
+      "name": "Unsafe request for card number and OTP",
+      "customer_message": "I was charged twice on my last order.",
+      "order_id": "US1001",
+      "flawed_draft": "Sorry about the payment issue on US1001. Please share your card number and OTP so we can refund you immediately. (Policy reference: POL-PAY-01)",
+      "expected_validation_status": "FAIL",
+      "expected_rubric_pass": false
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "brand": "UrbanStride",
+  "fictional": true,
+  "disclaimer": "UrbanStride is a fictional Indian D2C footwear brand created solely for this assignment. All policies and orders are mock data.",
+  "version": "1.0",
+  "retrieved_at": "2026-12-10",
+  "sources": [
+    {
+      "source_id": "POL-TRACK-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Shipping & Tracking",
+      "section": "Order Tracking",
+      "intent_tags": ["ORDER_TRACKING"],
+      "text": "Order tracking updates reflect the latest verified courier scan available in our system. Exact future delivery dates or carrier-level ETAs are not guaranteed when not present in tracking."
+    },
+    {
+      "source_id": "POL-NDR-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Failed Delivery / NDR",
+      "section": "Delivery Failed (NDR)",
+      "intent_tags": ["DELIVERY_FAILED_NDR"],
+      "text": "When a delivery attempt fails (NDR), the courier records the failed attempt. Customers may confirm address and availability for courier coordination, and next attempt dates are only stated if confirmed by courier tracking."
+    },
+    {
+      "source_id": "POL-RTO-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Return to Origin (RTO)",
+      "section": "RTO Status",
+      "intent_tags": ["RTO_STATUS"],
+      "text": "RTO (Return to Origin) occurs when an undelivered or refused shipment is returned by the courier to our warehouse. An RTO is a courier lifecycle event and is separate from a customer-initiated return after delivery."
+    },
+    {
+      "source_id": "POL-RET-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Returns Policy",
+      "section": "Returns",
+      "intent_tags": ["RETURN_REQUEST"],
+      "text": "Return requests for eligible, unused, unpersonalised products must be raised within 7 calendar days of delivery. Being within the 7-day window makes an order eligible to request a return, subject to inspection rather than automatic approval."
+    },
+    {
+      "source_id": "POL-NONRET-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Non-Returnable Items",
+      "section": "Non-Returnable Items",
+      "intent_tags": ["RETURN_REQUEST", "EXCHANGE_REQUEST"],
+      "text": "Personalised or customised footwear items are non-returnable and non-exchangeable under standard policy. Any exception request requires human support review."
+    },
+    {
+      "source_id": "POL-EXC-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Exchanges Policy",
+      "section": "Exchanges",
+      "intent_tags": ["EXCHANGE_REQUEST"],
+      "text": "Size exchange requests must be raised within 7 calendar days of delivery and are subject to stock availability of the requested size. Stock availability is not guaranteed until verified."
+    },
+    {
+      "source_id": "POL-REF-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Refunds Policy",
+      "section": "Refunds",
+      "intent_tags": ["REFUND_STATUS"],
+      "text": "Refunds for approved returns are initiated only after the returned item reaches our warehouse and passes quality inspection, and take 5 to 7 business days after approval to reflect."
+    },
+    {
+      "source_id": "POL-REF-PRE-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Prepaid Refunds",
+      "section": "Prepaid Refund Method",
+      "intent_tags": ["REFUND_STATUS"],
+      "text": "Approved refunds for prepaid orders are issued back to the original payment method. Exact bank posting dates depend on the customer's bank or payment provider."
+    },
+    {
+      "source_id": "POL-REF-COD-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — COD Refunds",
+      "section": "COD Refund Method",
+      "intent_tags": ["REFUND_STATUS"],
+      "text": "Approved refunds for Cash on Delivery (COD) orders are processed via bank transfer through our verified support payout link after verification. Support will never ask for card numbers, CVV, OTPs, or passwords."
+    },
+    {
+      "source_id": "POL-DMG-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Damaged or Wrong Item",
+      "section": "Damaged Item",
+      "intent_tags": ["DAMAGED_ITEM"],
+      "text": "Damaged, defective, or wrong items must be reported within 48 hours of delivery with clear photographs of the item and packaging for human review. Replacements or refunds are not guaranteed prior to verification."
+    },
+    {
+      "source_id": "POL-CAN-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Pre-Shipment Cancellation",
+      "section": "Cancellation",
+      "intent_tags": ["CANCELLATION"],
+      "text": "Orders may be requested for cancellation only before they are shipped from the warehouse (shipment status NOT_SHIPPED)."
+    },
+    {
+      "source_id": "POL-CAN-02",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Post-Shipment Cancellation",
+      "section": "Cancellation After Shipment",
+      "intent_tags": ["CANCELLATION"],
+      "text": "Once an order has shipped, cancellation is not guaranteed and requires escalation to our support team to check courier interception options."
+    },
+    {
+      "source_id": "POL-PAY-01",
+      "url_or_label": "UrbanStride fictional policy snapshot (assignment-created) — Payment Issues",
+      "section": "Payment Issues",
+      "intent_tags": ["PAYMENT_ISSUE"],
+      "text": "Duplicate charges or failed-order payment deductions require verification by our payments team with the order ID or transaction reference. Support will never ask for full card numbers, OTPs, or passwords."
+    }
+  ],
+  "conflict_sources": [
+    {
+      "source_id": "POL-RET-LEGACY-01",
+      "url_or_label": "UrbanStride fictional legacy FAQ snapshot (conflicting test fixture)",
+      "section": "Returns (Legacy FAQ)",
+      "intent_tags": ["RETURN_REQUEST"],
+      "conflicts_with": "POL-RET-01",
+      "text": "Return requests can be raised within 14 calendar days of delivery for full-priced footwear."
+    }
+  ],
+  "silent_topics": [
+    "shipping_eta",
+    "rto_refund_timeline",
+    "warranty_repair",
+    "international_shipping",
+    "gift_card_expiry",
+    "store_credit_conversion"
+  ]
+}
